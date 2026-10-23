@@ -1,0 +1,14 @@
+{
+  "name": "leaflet-node",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Mapa de habilidades y empleos locales entre vecinos",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.9.16",
+    "socket.io": "^4.7.5"
+  }
+}

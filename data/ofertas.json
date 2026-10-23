@@ -1,0 +1,60 @@
+[
+  {
+    "id": "1e43deff-f250-4d22-9949-20a75005912a",
+    "propietario": "790aef0b-b71e-4727-b219-d89673cc0a2d",
+    "creada": 1792607611978,
+    "titulo": "Cuidado de ancianos",
+    "descripcion": "Cuidad de ancianos de todas las edades... voy a domicilios.",
+    "whatsapp": "56955845215",
+    "lat": -36.815,
+    "lng": -73.053,
+    "categoria": "oficios",
+    "modalidad": "presencial",
+    "tarifa": "por hora",
+    "likes": [
+      "c4ddf257-376c-4867-bc2c-42af9656a68d",
+      "a3670886-a3c3-4c27-882d-604cf48fcf7e"
+    ],
+    "media": [
+      {
+        "id": "5bb1196f-e3f4-4d41-b979-1be46ad4bd35",
+        "tipo": "imagen",
+        "archivo": "4d595116-87d8-43e2-a0d8-a29ee515c1d4.png"
+      }
+    ],
+    "mensajes": [
+      {
+        "id": "24562976-bc32-42e4-8264-b599bfc12a3b",
+        "uid": "c4ddf257-376c-4867-bc2c-42af9656a68d",
+        "autor": "Tiendita alpaso",
+        "texto": "Hola!",
+        "creado": 1792607731131,
+        "dueno": false
+      }
+    ]
+  },
+  {
+    "id": "1d097f58-95a3-4aa1-8da8-3cf87413cfd0",
+    "propietario": "a3670886-a3c3-4c27-882d-604cf48fcf7e",
+    "creada": 1792608035440,
+    "titulo": "Programador",
+    "descripcion": "Programación de aplicaciones de escritorio y Web para empresas y particulares. Atención en toda la intercomuna.",
+    "whatsapp": "56926565847",
+    "lat": -36.822,
+    "lng": -73.06,
+    "categoria": "oficios",
+    "modalidad": "remoto",
+    "tarifa": "a convenir",
+    "likes": [
+      "790aef0b-b71e-4727-b219-d89673cc0a2d"
+    ],
+    "media": [
+      {
+        "id": "4d2832c0-15bd-46c1-9d15-2a9391bfd97d",
+        "tipo": "imagen",
+        "archivo": "42527d86-4f9a-4c10-9fac-359ecb8c3f5c.png"
+      }
+    ],
+    "mensajes": []
+  }
+]

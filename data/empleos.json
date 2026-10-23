@@ -1,0 +1,19 @@
+[
+  {
+    "id": "256d0149-7b29-4948-979b-b234b135969a",
+    "propietario": "c4ddf257-376c-4867-bc2c-42af9656a68d",
+    "creada": 1792607223077,
+    "titulo": "Atención de público",
+    "descripcion": "Persona responsable para tención de público en cafetería del centro de Concepción.",
+    "whatsapp": "56985454732",
+    "empresa": "Cafatería Alpaso",
+    "lat": -36.825,
+    "lng": -73.046,
+    "vence": 1795199223076,
+    "categoria": "oficios",
+    "modalidad": "presencial",
+    "contrato": "part-time",
+    "pago": "$650.000",
+    "logo": "863d4ce6-7870-4702-af8e-fc8699591b56.jpg"
+  }
+]

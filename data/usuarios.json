@@ -1,0 +1,26 @@
+{
+  "c4ddf257-376c-4867-bc2c-42af9656a68d": {
+    "id": "c4ddf257-376c-4867-bc2c-42af9656a68d",
+    "email": "mitiendita@hotmail.com",
+    "emailClave": "mitiendita@hotmail.com",
+    "nombre": "Tiendita alpaso",
+    "avatar": null,
+    "creado": 1792607096917
+  },
+  "790aef0b-b71e-4727-b219-d89673cc0a2d": {
+    "id": "790aef0b-b71e-4727-b219-d89673cc0a2d",
+    "email": "roxana336@gmail.com",
+    "emailClave": "roxana336@gmail.com",
+    "nombre": "Roxana",
+    "avatar": "90319153-29aa-474c-9ab5-c9d7f8a4a8b5.jpg",
+    "creado": 1792607469076
+  },
+  "a3670886-a3c3-4c27-882d-604cf48fcf7e": {
+    "id": "a3670886-a3c3-4c27-882d-604cf48fcf7e",
+    "email": "alex33@gmail.com",
+    "emailClave": "alex33@gmail.com",
+    "nombre": "Alex",
+    "avatar": "1bfc8bea-622e-425e-8a0a-c3292fd16f8a.jpg",
+    "creado": 1792607790923
+  }
+}
