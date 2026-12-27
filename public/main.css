@@ -151,3 +151,12 @@ dialog { max-height: 92dvh; overflow: auto; }
 .leaflet-container .marca .pin.empleo img { object-fit: contain; padding: 3px; background: #fff; border-radius: 9px; }
 .tarjeta .logo-popup { display: block; width: 64px; height: 64px; margin-bottom: 6px; object-fit: contain; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
 #form-empleo small { color: var(--rio); }
+
+/* Selector de tipo de mapa (Mapa / Satélite / Relieve) */
+.selector-mapa { display: flex; overflow: hidden; background: #fff; border-radius: 10px; box-shadow: 0 1px 5px rgb(0 0 0 / 30%); }
+.selector-mapa button { padding: 8px 11px; font: inherit; font-size: .85rem; color: var(--tinta); background: #fff; border: 0; cursor: pointer; }
+.selector-mapa button + button { border-left: 1px solid var(--linea); }
+.selector-mapa button:hover { background: #e2eeee; }
+.selector-mapa button[aria-pressed="true"] { color: #fff; background: var(--rio); font-weight: 700; }
+/* La zona aproximada se ve en blanco sobre la imagen satelital */
+body[data-base="satelite"] .leaflet-overlay-pane path { stroke: #fff; fill: #fff; }
