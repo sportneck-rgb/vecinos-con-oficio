@@ -54,10 +54,65 @@
   // ---------- Mapa ----------
   const map = L.map('map', { zoomControl: false }).setView([-36.818, -73.0634], 14);
   L.control.zoom({ position: 'topright' }).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
+  // ---------- Mapas base: Mapa (por defecto), Satélite y Relieve ----------
+  // Fuentes de https://leaflet-extras.github.io/leaflet-providers/preview/ que no exigen clave.
+  // Cada capa trae su atribución, que Leaflet muestra sola abajo a la derecha: no la quites.
+  const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  const BASES = {
+    mapa: {
+      nombre: 'Mapa',
+      capa: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM_ATTR })
+    },
+    satelite: {
+      nombre: 'Satélite', // Esri World Imagery + nombres de calles y lugares encima
+      capa: L.layerGroup([
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19, maxNativeZoom: 18,
+          attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, Vantor, Earthstar Geographics, and the GIS User Community'
+        }),
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19, maxNativeZoom: 18
+        })
+      ])
+    },
+    relieve: {
+      nombre: 'Relieve', // OpenTopoMap: curvas de nivel y sombreado del terreno
+      capa: L.tileLayer('https://tile.opentopomap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, maxNativeZoom: 17,
+        attribution: 'Map data: ' + OSM_ATTR + ', <a href="https://viewfinderpanoramas.org">SRTM</a> | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
+      })
+    }
+  };
+  let baseActual = null;
+  function elegirBase(clave) {
+    if (!BASES[clave]) clave = 'mapa';
+    if (baseActual) map.removeLayer(BASES[baseActual].capa);
+    BASES[clave].capa.addTo(map);
+    baseActual = clave;
+    document.body.dataset.base = clave;
+    document.querySelectorAll('.selector-mapa button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.base === clave)));
+    try { localStorage.setItem('mapaBase', clave); } catch { /* sin almacenamiento */ }
+  }
+  const SelectorMapa = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const caja = L.DomUtil.create('div', 'selector-mapa');
+      caja.setAttribute('role', 'group');
+      caja.setAttribute('aria-label', 'Tipo de mapa');
+      L.DomEvent.disableClickPropagation(caja);
+      for (const [clave, b] of Object.entries(BASES)) {
+        const btn = L.DomUtil.create('button', '', caja);
+        btn.type = 'button'; btn.textContent = b.nombre; btn.dataset.base = clave;
+        L.DomEvent.on(btn, 'click', () => elegirBase(clave));
+      }
+      return caja;
+    }
+  });
+  new SelectorMapa().addTo(map);
+  let baseGuardada = 'mapa';
+  try { baseGuardada = localStorage.getItem('mapaBase') || 'mapa'; } catch { /* sin almacenamiento */ }
+  elegirBase(baseGuardada);
+  // ---------- fin mapas base ----------
   const nuevoGrupo = () => L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50 });
   const cluster = nuevoGrupo().addTo(map); // oficios
   const clusterEmp = nuevoGrupo();         // empleos (se muestra en su pestaña)
