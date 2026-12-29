@@ -549,5 +549,4 @@ io.on('connection', socket => {
 
 server.listen(PORT, () => {
   console.log(`Mapa de vecinos en ${APP_URL}`);
-  if (!transporte) console.log('Correo sin configurar: los enlaces de acceso se mostrarán aquí (modo prueba).');
 });
