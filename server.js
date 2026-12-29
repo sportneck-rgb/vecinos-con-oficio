@@ -161,22 +161,39 @@ function detectar(buf) {
 const recibir = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024, files: 1 } }).single('archivo');
 const borrarArchivo = nombre => fs.unlink(path.join(UPLOADS, path.basename(nombre)), () => {});
 
-// ---------- Correo (modo prueba: el enlace se imprime en la consola) ----------
-let transporte = null;
-if (process.env.SMTP_HOST) {
-  const port = Number(process.env.SMTP_PORT || 587);
-  transporte = require('nodemailer').createTransport({
-    host: process.env.SMTP_HOST, port, secure: port === 465,
-    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined
-  });
-}
+// ---------- Correo transaccional con Brevo API ----------
 async function enviarEnlace(email, link) {
-  if (!transporte) { console.log(`\n[MODO PRUEBA] Enlace de acceso para ${email}:\n${link}\n`); return; }
-  await transporte.sendMail({
-    from: process.env.MAIL_FROM || process.env.SMTP_USER, to: email,
-    subject: 'Tu enlace para ingresar a Vecinos con oficio',
-    text: `Hola,\n\nEntra con este enlace (vale 15 minutos y se usa una sola vez):\n${link}\n\nSi no lo pediste tú, ignora este correo.`
+  const apiKey = process.env.BREVO_API_KEY;
+  const remitente = process.env.BREVO_FROM_EMAIL;
+
+  if (!apiKey) throw new Error('Falta configurar BREVO_API_KEY en Render.');
+  if (!remitente) throw new Error('Falta configurar BREVO_FROM_EMAIL en Render.');
+
+  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': apiKey,
+      'Content-Type': 'application/json',
+      'accept': 'application/json'
+    },
+    body: JSON.stringify({
+      sender: { name: 'Vecinos con oficio', email: remitente },
+      to: [{ email }],
+      subject: 'Tu enlace para ingresar a Vecinos con oficio',
+      textContent: `Hola,
+
+Entra con este enlace (vale 15 minutos y se usa una sola vez):
+${link}
+
+Si no lo pediste tú, ignora este correo.`
+    })
   });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || data.code || `Brevo respondió ${response.status}`);
+  }
 }
 
 // ---------- Sesiones ----------
