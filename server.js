@@ -254,7 +254,7 @@ app.post('/api/auth/solicitar', async (req, res) => {
     console.error('Error enviando correo:', e.message);
     return res.status(500).json({ error: 'No pude enviar el correo. Intenta más tarde.' });
   }
-  res.json({ ok: true, prueba: !transporte });
+  res.json({ ok: true });
 });
 
 app.get('/auth/verificar', (req, res) => {
